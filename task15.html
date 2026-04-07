@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — DevApp</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ── Full-viewport gradient background ──────────────────────── */
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    /* ── Login card ─────────────────────────────────────────────── */
+    .login-card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(14px);          /* glass-morphism blur */
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 20px;
+      padding: 44px 40px 40px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+    }
+
+    /* ── Logo / app name ─────────────────────────────────────────── */
+    .app-logo {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .app-logo .logo-icon {
+      font-size: 2.6rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .app-logo h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+    .app-logo p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    /* ── Form group ──────────────────────────────────────────────── */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Input fields ────────────────────────────────────────────── */
+    .form-group input[type="email"],
+    .form-group input[type="password"] {
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    /* placeholder colour */
+    .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+
+    /* focus state — branded outline (never just outline:none!) */
+    .form-group input:focus {
+      border-color: #a89cff;
+      box-shadow: 0 0 0 3px rgba(168,156,255,0.25);
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* input:valid — green border after user fills the field */
+    .form-group input:not(:placeholder-shown):valid {
+      border-color: #4ade80;
+    }
+
+    /* input:invalid — red border only after the user has interacted */
+    .form-group input:not(:placeholder-shown):invalid {
+      border-color: #f87171;
+    }
+
+    /* ── Remember me row ─────────────────────────────────────────── */
+    .remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .remember-label input[type="checkbox"] {
+      accent-color: #a89cff;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+    .forgot-link {
+      color: #a89cff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    .forgot-link:hover { color: #c4bbff; text-decoration: underline; }
+
+    /* ── Sign In button ──────────────────────────────────────────── */
+    .btn-signin {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #6c63ff, #a89cff);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 20px;
+    }
+    .btn-signin:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(108,99,255,0.5);
+    }
+
+    /* ── Sign up link ────────────────────────────────────────────── */
+    .signup-prompt {
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+    }
+    .signup-prompt a {
+      color: #a89cff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .signup-prompt a:hover { text-decoration: underline; }
+
+    /* ── Divider ─────────────────────────────────────────────────── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 8px 0 20px;
+      color: rgba(255,255,255,0.25);
+      font-size: 0.78rem;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* ── Responsive at 375px ─────────────────────────────────────── */
+    @media (max-width: 375px) {
+      .login-card {
+        padding: 32px 20px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Task 15: Responsive Login Form with glass-morphism card -->
+
+  <div class="login-card">
+
+    <!-- Logo / App name (top of card) -->
+    <div class="app-logo">
+      <span class="logo-icon">⚡</span>
+      <h1>DevApp</h1>
+      <p>Sign in to your account</p>
+    </div>
+
+    <form action="#" method="POST" novalidate>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="login-email">Email Address</label>
+        <input
+          type="email"
+          id="login-email"
+          name="email"
+          placeholder="you@example.com"
+          required
+          autocomplete="email">
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input
+          type="password"
+          id="login-password"
+          name="password"
+          placeholder="••••••••"
+          minlength="8"
+          required
+          autocomplete="current-password">
+      </div>
+
+      <!-- Remember me + Forgot password -->
+      <div class="remember-row">
+        <label class="remember-label">
+          <input type="checkbox" name="remember" id="remember-me">
+          Remember me
+        </label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <!-- Sign In (full-width button) -->
+      <button type="submit" class="btn-signin">Sign In</button>
+
+    </form>
+
+    <!-- Sign Up link -->
+    <p class="signup-prompt">
+      Don't have an account? <a href="#">Sign Up</a>
+    </p>
+
+  </div>
+
+</body>
+</html>

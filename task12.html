@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Effects Showcase</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #1a1a2e;
+      color: #e8eaf6;
+      padding: 48px 20px 80px;
+      min-height: 100vh;
+    }
+
+    h1 { text-align: center; color: #7ed6df; margin-bottom: 8px; font-size: 2rem; }
+    .page-subtitle { text-align: center; color: #666; margin-bottom: 56px; }
+
+    /* ── Section headers ─────────────────────────────────────────── */
+    .section {
+      max-width: 860px;
+      margin: 0 auto 56px;
+    }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #7ed6df;
+      margin-bottom: 20px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #2a2a4a;
+    }
+    .demo-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* ══════════════════════════════════════════════
+       BUTTONS — three hover effects
+    ══════════════════════════════════════════════ */
+
+    /* All buttons share base + transition */
+    .btn {
+      padding: 13px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;  /* smooth transition for ALL properties */
+    }
+
+    /* Button 1 — background colour fade on hover */
+    .btn-fade {
+      background: #2980b9;
+      color: #fff;
+    }
+    .btn-fade:hover {
+      background: #e74c3c;  /* colour fades to red */
+      color: #fff;
+    }
+
+    /* Button 2 — lift (translateY + box-shadow) */
+    .btn-lift {
+      background: #27ae60;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .btn-lift:hover {
+      transform: translateY(-4px);      /* button moves 4px upward */
+      box-shadow: 0 10px 24px rgba(39, 174, 96, 0.45);
+    }
+
+    /* Button 3 — scale grow */
+    .btn-scale {
+      background: #9b59b6;
+      color: #fff;
+    }
+    .btn-scale:hover {
+      transform: scale(1.07);  /* element grows 7% */
+    }
+
+    /* ══════════════════════════════════════════════
+       CARD — border-left grows + image zoom
+    ══════════════════════════════════════════════ */
+    .demo-card {
+      background: #16213e;
+      border-radius: 14px;
+      overflow: hidden;      /* clips the zoomed image inside */
+      max-width: 320px;
+      border-left: 3px solid #2a2a4a;  /* initial thin border */
+      transition: border-left-width 0.3s ease, border-left-color 0.3s ease;
+    }
+    .demo-card:hover {
+      border-left-width: 8px;         /* border grows on hover */
+      border-left-color: #7ed6df;
+    }
+    .demo-card-img-wrap {
+      overflow: hidden;   /* clip img scale within this box */
+      height: 160px;
+    }
+    .demo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .demo-card:hover img {
+      transform: scale(1.12);  /* image zooms inside the card */
+    }
+    .demo-card-body {
+      padding: 16px 18px 20px;
+    }
+    .demo-card-body h3 { font-size: 1rem; color: #e8eaf6; margin-bottom: 6px; }
+    .demo-card-body p  { font-size: 0.85rem; color: #888; }
+
+    /* ══════════════════════════════════════════════
+       SPINNER — @keyframes rotate
+    ══════════════════════════════════════════════ */
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 5px solid #2a2a4a;
+      border-top-color: #7ed6df;
+      border-radius: 50%;
+      animation: rotate 0.8s linear infinite;  /* infinite spinning */
+    }
+
+    /* ══════════════════════════════════════════════
+       PULSING BADGE — @keyframes pulse
+    ══════════════════════════════════════════════ */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+    .badge-pulse {
+      display: inline-block;
+      background: #e74c3c;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    /* ══════════════════════════════════════════════
+       TYPEWRITER — width:0 → 100% with steps()
+    ══════════════════════════════════════════════ */
+    @keyframes typewriter {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+    @keyframes blink-cursor {
+      0%, 100% { border-right-color: #7ed6df; }
+      50%       { border-right-color: transparent; }
+    }
+    .typewriter {
+      font-family: 'Courier New', monospace;
+      font-size: 1.1rem;
+      color: #7ed6df;
+      white-space: nowrap;   /* prevents text wrapping */
+      overflow: hidden;       /* hides text beyond current width */
+      border-right: 3px solid #7ed6df; /* cursor effect */
+      /* steps(26) = one step per character (26 chars in this demo text) */
+      animation:
+        typewriter    2.8s steps(32, end) forwards,
+        blink-cursor  0.7s step-end infinite;
+      max-width: max-content;
+    }
+
+    /* ══════════════════════════════════════════════
+       FOCUS STATES — accessible input outlines
+    ══════════════════════════════════════════════ */
+    .focus-demo {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .focus-demo input {
+      padding: 10px 14px;
+      border: 1.5px solid #333;
+      border-radius: 6px;
+      background: #16213e;
+      color: #e8eaf6;
+      font-size: 0.9rem;
+      outline: none;            /* remove default outline... */
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    /* ...and replace it with a VISIBLE branded focus ring */
+    .focus-demo input:focus {
+      border-color: #7ed6df;
+      box-shadow: 0 0 0 3px rgba(126, 214, 223, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Task 12: CSS Animation & Hover Effects -->
+
+  <h1>Interactive Effects Showcase</h1>
+  <p class="page-subtitle">Pure CSS — transitions, @keyframes, pseudo-classes</p>
+
+  <!-- ── Buttons ── -->
+  <div class="section">
+    <p class="section-label">Hover Effects — Buttons</p>
+    <div class="demo-row">
+      <button class="btn btn-fade">Colour Fade</button>
+      <button class="btn btn-lift">Lift + Shadow</button>
+      <button class="btn btn-scale">Scale Grow</button>
+    </div>
+  </div>
+
+  <!-- ── Card with image zoom ── -->
+  <div class="section">
+    <p class="section-label">Card — border-left grow &amp; image zoom</p>
+    <div class="demo-card">
+      <div class="demo-card-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=700&q=80"
+          alt="Abstract code lines on dark screen">
+      </div>
+      <div class="demo-card-body">
+        <h3>Hover Over This Card</h3>
+        <p>The border grows and the image scales inside its container.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Spinner ── -->
+  <div class="section">
+    <p class="section-label">Loading Spinner — @keyframes rotate</p>
+    <div class="demo-row">
+      <div class="spinner" role="status" aria-label="Loading"></div>
+    </div>
+  </div>
+
+  <!-- ── Pulsing badge ── -->
+  <div class="section">
+    <p class="section-label">Pulsing Badge — @keyframes pulse</p>
+    <div class="demo-row">
+      <span class="badge-pulse">🔴 LIVE</span>
+    </div>
+  </div>
+
+  <!-- ── Typewriter ── -->
+  <div class="section">
+    <p class="section-label">Typewriter Text — width + steps()</p>
+    <p class="typewriter">Hello, I'm a web developer.</p>
+  </div>
+
+  <!-- ── Focus states ── -->
+  <div class="section">
+    <p class="section-label">Focus States — branded outline (never outline:none alone!)</p>
+    <div class="focus-demo">
+      <input type="text"  placeholder="Click to focus...">
+      <input type="email" placeholder="Email address...">
+    </div>
+  </div>
+</body>
+</html>

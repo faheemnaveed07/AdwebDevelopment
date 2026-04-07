@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Flexbox Card Row</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      padding: 48px 16px 64px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 36px;
+    }
+
+    /* ── Flex container ─────────────────────────────────────────── */
+    .cards-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;  /* horizontally centre the row of cards */
+      flex-wrap: wrap;          /* cards wrap to next line on small screens */
+      align-items: stretch;     /* ALL cards share the same height */
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* ── Individual card ────────────────────────────────────────── */
+    .card {
+      background: #ffffff;
+      min-width: 200px;
+      max-width: 220px;
+      flex: 1;                  /* cards grow equally to fill available space */
+      padding: 28px 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
+
+      /* flex column lets us push the button to the bottom */
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    /* ── :hover — lift card upward ──────────────────────────────── */
+    .card:hover {
+      transform: translateY(-6px);  /* moves card 6px upward */
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+      line-height: 1;
+    }
+
+    .card h3 {
+      color: #2c3e50;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #777;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      flex: 1;           /* takes remaining space, pushing button to bottom */
+    }
+
+    /* ── Learn More button ──────────────────────────────────────── */
+    .card-btn {
+      display: block;
+      margin-top: auto;    /* pushes button to bottom regardless of card height */
+      margin-top: 20px;
+      padding: 10px 0;
+      background: #2980b9;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .card-btn:hover {
+      background: #1a5f8e;
+    }
+
+    /* ── Card colour accents ────────────────────────────────────── */
+    .card:nth-child(1) { border-top: 4px solid #e74c3c; }
+    .card:nth-child(2) { border-top: 4px solid #27ae60; }
+    .card:nth-child(3) { border-top: 4px solid #9b59b6; }
+    .card:nth-child(4) { border-top: 4px solid #f39c12; }
+  </style>
+</head>
+<body>
+
+  <!-- Task 9: CSS Flexbox Card Row -->
+
+  <h1>Our Courses</h1>
+  <p class="subtitle">Pick a subject and start learning today</p>
+
+  <div class="cards-container">
+
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <h3>HTML &amp; CSS</h3>
+      <p>Build the structure and style of every web page from the ground up.</p>
+      <a href="#" class="card-btn">Learn More</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>JavaScript</h3>
+      <p>Add interactivity, logic, and dynamic behaviour to your websites.</p>
+      <a href="#" class="card-btn">Learn More</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🐍</div>
+      <h3>Python</h3>
+      <p>A versatile language perfect for automation, data science, and backends.</p>
+      <a href="#" class="card-btn">Learn More</a>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🗄️</div>
+      <h3>Databases</h3>
+      <p>Learn SQL and NoSQL to store, query, and manage data efficiently.</p>
+      <a href="#" class="card-btn">Learn More</a>
+    </div>
+  </div>
+</body>
+</html>

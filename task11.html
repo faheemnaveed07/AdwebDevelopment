@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polished Class Marks Table</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      padding: 48px 16px 64px;
+      color: #2c3e50;
+    }
+
+    h1 { text-align: center; margin-bottom: 8px; color: #1a1a2e; }
+    .subtitle { text-align: center; color: #888; margin-bottom: 32px; font-size: 0.9rem; }
+
+    /* ── Responsive wrapper — horizontal scroll on narrow screens ── */
+    .table-wrapper {
+      overflow-x: auto;
+      max-width: 860px;
+      margin: 0 auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+    }
+
+    /* ── Table base ─────────────────────────────────────────────── */
+    table {
+      border-collapse: collapse;  /* removes double borders between cells */
+      width: 100%;
+      table-layout: fixed;        /* equal column widths, no content-based expansion */
+      background: #fff;
+    }
+
+    /* ── THEAD — dark header with teal accented text ────────────── */
+    thead th {
+      background: #1a1a2e;
+      color: #7ed6df;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+      border-bottom: 2px solid #0abde3;
+    }
+    thead th:first-child { text-align: left; }
+
+    /* ── TBODY cells ────────────────────────────────────────────── */
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #eaeef2;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* ── First column — student name: bold + teal ───────────────── */
+    tbody td:first-child {
+      font-weight: 700;
+      color: #0abde3;
+      text-align: left;
+    }
+
+    /* ── Zebra striping — even rows get a light background ─────── */
+    tbody tr:nth-child(even) {
+      background: #f7fbfd;
+    }
+
+    /* ── Row hover — highlight on mouse-over ────────────────────── */
+    tbody tr:hover {
+      background: #e8f4fb;
+      transition: background 0.15s ease;
+    }
+
+    /* ── TFOOT — summary row ────────────────────────────────────── */
+    tfoot td {
+      background: #0abde3;
+      color: #fff;
+      font-weight: 700;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    tfoot td:first-child { text-align: left; }
+
+    /* ── Section header row ─────────────────────────────────────── */
+    .section-header-row th {
+      background: #16213e;
+      color: #b2c0cc;
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      text-align: center;
+      font-style: italic;
+      font-weight: normal;
+    }
+
+    /* ── Grade badge pills ─────────────────────────────────────── */
+    .pass {
+      display: inline-block;
+      background: #d4efdf;
+      color: #1e8449;
+      padding: 3px 12px;
+      border-radius: 999px;   /* pill shape */
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .fail {
+      display: inline-block;
+      background: #fde8e8;
+      color: #c0392b;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Task 11: CSS Table Polish — zebra striping, hover, pill badges -->
+
+  <h1>Class Marks Report</h1>
+  <p class="subtitle">Semester 1 — Subject Scores (out of 100)</p>
+
+  <div class="table-wrapper">
+    <table>
+
+      <thead>
+        <!-- rowspan="2" lets Name and Grade span both header rows -->
+        <tr>
+          <th rowspan="2">Student Name</th>
+          <!-- colspan="3" groups Math/English/Science under "Subjects" -->
+          <th colspan="3" class="section-header-row" style="background:#16213e;color:#b2c0cc;font-style:italic;font-weight:normal;font-size:0.8rem;">
+            Subjects
+          </th>
+          <th rowspan="2">Total</th>
+          <th rowspan="2">Grade</th>
+        </tr>
+        <tr>
+          <th>Math</th>
+          <th>English</th>
+          <th>Science</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Ali Hassan</td>
+          <td>88</td><td>76</td><td>91</td>
+          <td>255</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td>Sara Ahmed</td>
+          <td>95</td><td>89</td><td>84</td>
+          <td>268</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td>Bilal Khan</td>
+          <td>72</td><td>65</td><td>78</td>
+          <td>215</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td>Fatima Malik</td>
+          <td>90</td><td>93</td><td>87</td>
+          <td>270</td>
+          <td><span class="pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td>Omar Shah</td>
+          <td>48</td><td>52</td><td>38</td>
+          <td>138</td>
+          <td><span class="fail">FAIL</span></td>
+        </tr>
+      </tbody>
+
+      <tfoot>
+        <tr>
+          <td>Class Average</td>
+          <td>78.6</td><td>75</td><td>75.6</td>
+          <td>229.2</td>
+          <td>—</td>
+        </tr>
+      </tfoot>
+
+    </table>
+  </div>
+
+</body>
+</html>

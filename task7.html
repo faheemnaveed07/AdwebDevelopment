@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Box Model Challenge</title>
+  <style>
+    /* ── Universal Reset ─────────────────────────────────────────
+       box-sizing:border-box makes padding and border INCLUDED
+       in the element's declared width — no more surprise overflow. */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      padding: 40px 16px 60px;
+      color: #2c3e50;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 1.8rem;
+    }
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 36px;
+    }
+
+    /* ── Centered container ────────────────────────────────────── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;      /* auto left+right = horizontal centering */
+      padding: 0 16px;
+    }
+
+    /* ── Box Model visual demo ─────────────────────────────────── */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #2c3e50;
+      border-left: 4px solid #3498db;
+      padding-left: 10px;
+      margin: 36px 0 20px;
+    }
+
+    /* Layer 1 — MARGIN (outermost, transparent spacing) */
+    .layer-margin {
+      outline: 3px dashed #e74c3c; /* outline does NOT affect box model */
+      background: transparent;
+      padding: 30px;              /* this padding IS the visible margin zone */
+      display: inline-block;
+      position: relative;
+    }
+    .label-margin {
+      position: absolute;
+      top: 4px; left: 6px;
+      font-size: 0.7rem;
+      color: #e74c3c;
+      font-weight: bold;
+    }
+
+    /* Layer 2 — BORDER */
+    .layer-border {
+      border: 8px solid #e67e22;
+      padding: 20px;
+      position: relative;
+      background: #fef9f0;
+    }
+    .label-border {
+      position: absolute;
+      top: 4px; left: 6px;
+      font-size: 0.7rem;
+      color: #e67e22;
+      font-weight: bold;
+    }
+
+    /* Layer 3 — PADDING */
+    .layer-padding {
+      background: #d5f5e3;
+      padding: 20px;
+      position: relative;
+      border: 2px solid #27ae60;
+    }
+    .label-padding {
+      position: absolute;
+      top: 4px; left: 6px;
+      font-size: 0.7rem;
+      color: #27ae60;
+      font-weight: bold;
+    }
+
+    /* Layer 4 — CONTENT (innermost: the actual content area) */
+    .layer-content {
+      background: #2c3e50;
+      color: #ecf0f1;
+      width: 200px;     /* declared width — with box-sizing:border-box
+                           padding is included, so content area is smaller */
+      padding: 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    /* ── overflow:hidden demo ──────────────────────────────────── */
+    .overflow-demo {
+      background: #fff;
+      border: 2px solid #3498db;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 12px;
+    }
+    .overflow-box {
+      width: 260px;
+      height: 80px;
+      background: #eaf4fb;
+      border: 1.5px dashed #3498db;
+      padding: 12px;
+      overflow: hidden;    /* clips any content that exceeds the box */
+      font-size: 0.9rem;
+      color: #2c3e50;
+    }
+
+    /* ── Button demo ────────────────────────────────────────────── */
+    .btn-demo {
+      background: #fff;
+      border: 2px solid #9b59b6;
+      border-radius: 8px;
+      padding: 24px;
+      margin-top: 12px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button.styled-btn {
+      padding: 12px 28px;      /* vertical 12px, horizontal 28px */
+      background: #9b59b6;
+      color: #fff;
+      border: none;            /* remove default browser border */
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button.styled-btn:hover {
+      background: #7d3c98;
+      transform: translateY(-2px);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (max-width: 600px) { .spec-grid { grid-template-columns: 1fr; } }
+
+    .spec-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      border-left: 4px solid #3498db;
+      font-size: 0.9rem;
+    }
+    .spec-card strong { color: #2c3e50; display: block; margin-bottom: 4px; }
+    .spec-card span { color: #555; }
+  </style>
+</head>
+<body>
+
+  <!-- Task 7: CSS Box Model Challenge -->
+
+  <div class="container">
+    <h1>CSS Box Model Challenge</h1>
+    <p class="subtitle">Visualising Margin → Border → Padding → Content</p>
+
+    <!-- ── Visual layered box demo ── -->
+    <div class="section-title">Box Model Layers (nested divs)</div>
+
+    <div class="layer-margin">
+      <span class="label-margin">MARGIN (dashed red outline)</span>
+      <div class="layer-border">
+        <span class="label-border">BORDER (8px solid orange)</span>
+        <div class="layer-padding">
+          <span class="label-padding">PADDING (green bg)</span>
+          <div class="layer-content">
+            CONTENT<br>200px wide<br>padding:16px
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── overflow:hidden demo ── -->
+    <div class="section-title">overflow:hidden Demo</div>
+    <div class="overflow-demo">
+      <p style="margin-bottom:12px; font-size:0.9rem; color:#555;">
+        The box below is <code>width:260px; height:80px; overflow:hidden</code>.
+        Text that overflows the height is <strong>clipped</strong>.
+      </p>
+      <div class="overflow-box">
+        This text fits inside the box.
+        But this extra long paragraph keeps going and going and going
+        and going until it is clipped because overflow is set to hidden.
+        You will never see this sentence.
+      </div>
+    </div>
+
+    <!-- ── Button demo ── -->
+    <div class="section-title">Button — padding:12px 28px, no border</div>
+    <div class="btn-demo">
+      <button class="styled-btn">Click Me</button>
+      <span style="font-size:0.85rem; color:#666;">
+        padding: 12px (top/bottom) 28px (left/right) — no default border
+      </span>
+    </div>
+
+    <!-- ── Box Model quick-reference cards ── -->
+    <div class="section-title">Box Model Quick Reference</div>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <strong>content</strong>
+        <span>Where text/images actually sit. Width &amp; height control this.</span>
+      </div>
+      <div class="spec-card">
+        <strong>padding</strong>
+        <span>Space INSIDE the border. Has the element's background.</span>
+      </div>
+      <div class="spec-card">
+        <strong>border</strong>
+        <span>Wraps padding + content. Takes up space in layout.</span>
+      </div>
+      <div class="spec-card">
+        <strong>margin</strong>
+        <span>Space OUTSIDE the border. Transparent, pushes other elements away.</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

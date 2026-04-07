@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Plans — Task 14</title>
+  <!-- Google Fonts: Poppins imported in CSS  -->
+  <style>
+    /* ── Google Fonts import ─────────────────────────────────────── */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    /* ── CSS Custom Properties ─────────────────────────────────── */
+    :root {
+      --primary:   #6c63ff;
+      --primary-dark: #5548d6;
+      --dark:      #1e1e2e;
+      --card-bg:   #ffffff;
+      --text:      #2d2d3a;
+      --muted:     #7a7a8c;
+      --success:   #22c55e;
+      --danger:    #ef4444;
+      --border:    #e8e8f0;
+      --shadow:    0 8px 32px rgba(108,99,255,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f4ff;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 60px 20px 80px;
+    }
+
+    /* ── Page header ─────────────────────────────────────────────── */
+    .page-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .page-header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .page-header p {
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    /* ── Cards container ─────────────────────────────────────────── */
+    .pricing-grid {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;              /* mobile-friendly wrapping */
+      max-width: 1000px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    /* ── Individual pricing card ─────────────────────────────────── */
+    .pricing-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px 32px;
+      flex: 1;
+      min-width: 280px;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary);
+    }
+
+    /* ── Recommended / featured card ────────────────────────────── */
+    .pricing-card.featured {
+      background: var(--dark);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .pricing-card.featured:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 16px 48px rgba(108,99,255,0.3);
+    }
+
+    /* ── Recommended badge ───────────────────────────────────────── */
+    .badge-recommended {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      padding: 5px 18px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ── Tier name ───────────────────────────────────────────────── */
+    .tier-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .featured .tier-name { color: #a89cff; }
+
+    /* ── Price ───────────────────────────────────────────────────── */
+    .price {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .featured .price { color: #fff; }
+    .price sup { font-size: 1.2rem; vertical-align: super; }
+    .per-month {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .featured .per-month { color: #8892a4; }
+
+    /* ── Divider ─────────────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 20px;
+    }
+    .featured .divider { background: rgba(255,255,255,0.1); }
+
+    /* ── Feature list ────────────────────────────────────────────── */
+    .feature-list {
+      list-style: none;
+      flex: 1;
+      margin-bottom: 28px;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 0.88rem;
+      color: var(--text);
+      border-bottom: 1px solid #f0f0f8;
+    }
+    .featured .feature-list li { color: #c0c8df; border-bottom-color: rgba(255,255,255,0.07); }
+    .feature-list li:last-child { border-bottom: none; }
+
+    /* ✓ checkmark */
+    .feat-yes::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .feat-yes.dim { color: var(--muted); }     /* included but muted */
+    .featured .feat-yes::before { color: #4ade80; }
+
+    /* ✗ cross */
+    .feat-no {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+    .feat-no::before {
+      content: "✗";
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    /* ── CTA Button ──────────────────────────────────────────────── */
+    .btn-cta {
+      display: block;
+      width: 100%;
+      padding: 13px 0;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: auto;
+    }
+    .btn-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .featured .btn-cta {
+      background: #fff;
+      color: var(--primary);
+    }
+    .featured .btn-cta:hover {
+      background: #ececff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Task 14: Clone a UI Component — Pricing Cards (Option C) -->
+
+  <div class="page-header">
+    <h1>Simple, Transparent Pricing</h1>
+    <p>Choose the plan that fits your needs. No surprises, no hidden fees.</p>
+  </div>
+
+  <div class="pricing-grid">
+
+    <!-- Starter tier -->
+    <div class="pricing-card">
+      <p class="tier-name">Starter</p>
+      <div class="price"><sup>$</sup>0</div>
+      <p class="per-month">per month, free forever</p>
+      <div class="divider"></div>
+      <ul class="feature-list">
+        <li class="feat-yes">3 Projects</li>
+        <li class="feat-yes">1 GB Storage</li>
+        <li class="feat-yes">Basic Analytics</li>
+        <li class="feat-yes dim">Email Support</li>
+        <li class="feat-no">Custom Domain</li>
+        <li class="feat-no">Team Collaboration</li>
+        <li class="feat-no">Priority Support</li>
+      </ul>
+      <a href="#" class="btn-cta">Get Started Free</a>
+    </div>
+
+    <!-- Pro tier — featured / recommended -->
+    <div class="pricing-card featured">
+      <span class="badge-recommended">Most Popular</span>
+      <p class="tier-name">Pro</p>
+      <div class="price"><sup>$</sup>19</div>
+      <p class="per-month">per month, billed monthly</p>
+      <div class="divider"></div>
+      <ul class="feature-list">
+        <li class="feat-yes">Unlimited Projects</li>
+        <li class="feat-yes">50 GB Storage</li>
+        <li class="feat-yes">Advanced Analytics</li>
+        <li class="feat-yes">Priority Email Support</li>
+        <li class="feat-yes">Custom Domain</li>
+        <li class="feat-yes">Team Collaboration</li>
+        <li class="feat-no">Dedicated Account Manager</li>
+      </ul>
+      <a href="#" class="btn-cta">Start Pro Plan</a>
+    </div>
+
+    <!-- Enterprise tier -->
+    <div class="pricing-card">
+      <p class="tier-name">Enterprise</p>
+      <div class="price"><sup>$</sup>79</div>
+      <p class="per-month">per month, billed monthly</p>
+      <div class="divider"></div>
+      <ul class="feature-list">
+        <li class="feat-yes">Unlimited Projects</li>
+        <li class="feat-yes">500 GB Storage</li>
+        <li class="feat-yes">Advanced Analytics</li>
+        <li class="feat-yes">24/7 Phone Support</li>
+        <li class="feat-yes">Custom Domain</li>
+        <li class="feat-yes">Team Collaboration</li>
+        <li class="feat-yes">Dedicated Account Manager</li>
+      </ul>
+      <a href="#" class="btn-cta">Contact Sales</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

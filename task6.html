@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ali Hassan — Hello World</title>
+  <!--
+    Task 6: CSS External Stylesheet
+    The <link> element below connects this HTML file to style.css.
+    rel="stylesheet" tells the browser this is CSS.
+    href="style.css"  is a relative path (same folder).
+  -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Task 6: This page deliberately uses the same structure as Task 1
+       but ALL styling has been removed to inline and placed in style.css  -->
+
+  <!-- h1 — styled via element selector "h1" in style.css -->
+  <h1>Hello, <span class="highlight">World!</span></h1>
+  <!-- .highlight is a CLASS selector applied to the <span>  -->
+
+  <!-- Paragraph — styled via element selector "p" in style.css -->
+  <p>
+    Hi! I'm <strong>Faheem Naveed</strong>, a web development student
+    learning HTML &amp; CSS. I enjoy building websites and solving
+    creative design challenges.
+  </p>
+
+  <!-- Image — styled via element selector "img" in style.css -->
+  <img
+    src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80"
+    alt="A laptop showing a code editor with colorful syntax highlighting"
+    width="800"
+  >
+
+  <!-- Link — styled via #main-link (ID selector) in style.css
+       target="_blank" also triggers the a[target="_blank"] attribute selector -->
+  <a
+    href="https://www.google.com"
+    id="main-link"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Visit Google.com
+  </a>
+</body>
+</html>

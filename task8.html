@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styled Navigation Menu</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+    }
+
+    /* ── Nav container ──────────────────────────────────────────── */
+    nav {
+      background: #1a1a2e;  /* dark navy */
+      padding: 0 24px;
+    }
+
+    nav ul {
+      list-style: none;       /* remove default bullets */
+      display: flex;          /* horizontal layout */
+      align-items: center;
+      gap: 0;
+      min-height: 60px;
+    }
+
+    /* ── Logo — far left ────────────────────────────────────────── */
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #7ed6df;
+      text-decoration: none;
+      padding: 18px 20px 18px 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Nav links ──────────────────────────────────────────────── */
+    nav ul li a {
+      display: block;         /* block makes the whole li-height clickable */
+      color: #e8eaf6;
+      text-decoration: none;
+      padding: 18px 18px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;  /* space for active indicator */
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* ── :hover state ───────────────────────────────────────────── */
+    nav ul li a:hover {
+      background: #16213e;
+      color: #7ed6df;
+      border-bottom-color: #7ed6df;
+    }
+
+    /* ── .active class — highlights current page ────────────────── */
+    nav ul li a.active {
+      color: #7ed6df;
+      border-bottom-color: #7ed6df;
+      background: #16213e;
+    }
+
+    /* ── CTA button — pushed to the far right by margin-left:auto ── */
+    /* margin-left:auto on a flex child consumes all remaining space   */
+    /* pushing this element (and anything after it) to the right end.  */
+    .cta-item {
+      margin-left: auto;
+    }
+    .cta-item a {
+      background: #0abde3 !important;
+      color: #1a1a2e !important;
+      border-radius: 6px;
+      padding: 10px 20px !important;
+      font-weight: 700 !important;
+      border-bottom: none !important;
+    }
+    .cta-item a:hover {
+      background: #0793b8 !important;
+      transform: translateY(-1px);
+    }
+
+    /* ── Demo page content below nav ───────────────────────────── */
+    .page-content {
+      max-width: 860px;
+      margin: 60px auto;
+      padding: 0 24px;
+      text-align: center;
+    }
+    .page-content h1 { color: #2c3e50; margin-bottom: 14px; }
+    .page-content p  { color: #666; line-height: 1.7; }
+
+    /* ── Responsive: stack nav on small screens ─────────────────── */
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0;
+      }
+      .cta-item { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Task 8: Styled Navigation Menu -->
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <!-- Logo text on the far left -->
+      <li><a href="#" class="logo">DevPortal</a></li>
+
+      <!-- Regular nav links -->
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Blog</a></li>
+
+      <!-- CTA button pushed to the right via margin-left:auto on its parent -->
+      <li class="cta-item"><a href="#">Get Started</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-content">
+    <h1>Welcome to DevPortal</h1>
+    <p>
+      This page demonstrates a pure-CSS responsive navigation bar.
+      The logo uses a separate link element on the left. Five navigation
+      items are laid out with Flexbox. The "Get Started" call-to-action
+      button is pushed to the right using <code>margin-left:auto</code>.
+    </p>
+    <p style="margin-top:16px;">
+      Hover over the nav links to see the background + text colour transition.
+      "Home" has the <code>.active</code> class applied.
+    </p>
+  </div>
+</body>
+</html>

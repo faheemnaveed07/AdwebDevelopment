@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debug the Broken CSS — Task 17</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #0f0f1a;
+      color: #e8eaf6;
+      padding: 48px 20px 80px;
+      line-height: 1.7;
+    }
+
+    h1 { text-align: center; color: #7ed6df; font-size: 2rem; margin-bottom: 8px; }
+    .intro { text-align: center; color: #8892a4; margin-bottom: 48px; }
+
+    .bug-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* ── Bug card ─────────────────────────────────────────────── */
+    .bug-card {
+      background: #16213e;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+      border-left: 5px solid #e74c3c;
+    }
+
+    .bug-number {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e74c3c;
+      margin-bottom: 6px;
+    }
+
+    .bug-card h2 {
+      font-size: 1.05rem;
+      color: #e8eaf6;
+      margin-bottom: 16px;
+    }
+
+    /* Code blocks */
+    pre {
+      background: #0f0f1a;
+      border-radius: 8px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .broken  { border-left: 3px solid #e74c3c; }
+    .fixed   { border-left: 3px solid #27ae60; }
+
+    code { font-family: 'Courier New', monospace; font-size: 0.88em; }
+
+    .label {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .label-broken { background: rgba(231,76,60,0.2); color: #e74c3c; }
+    .label-fixed  { background: rgba(39,174,96,0.2);  color: #2ecc71; }
+
+    /* Explanation text */
+    .why {
+      color: #8892a4;
+      font-size: 0.88rem;
+      background: rgba(255,255,255,0.03);
+      border-radius: 6px;
+      padding: 12px 14px;
+      border-left: 3px solid #7ed6df;
+    }
+    .why strong { color: #7ed6df; }
+  </style>
+</head>
+<body>
+
+  <!-- Task 17: Debug the Broken CSS — Conceptual Challenge -->
+
+  <h1>Debug the Broken CSS</h1>
+  <p class="intro">8 common CSS bugs — what's wrong, why it breaks, and how to fix it.</p>
+
+  <div class="bug-list">
+
+    <!-- ══ Bug 1 ══ -->
+    <div class="bug-card">
+      <p class="bug-number">Bug 01</p>
+      <h2>Element won't center horizontally with <code>margin:0 auto</code></h2>
+
+      <span class="label label-broken">Broken CSS</span>
+      <pre class="broken">
+.container {
+  width: 50%;
+  margin: 0 auto;
+  /* ❌ If .container is inside a flex or grid parent,
+        auto margins may not work as expected. For a
+        block-level element, this normally works — but
+        also ensure the element has display:block. */
+}</pre>
+
+      <span class="label label-fixed">Fixed CSS</span>
+      <pre class="fixed">
+.container {
+  max-width: 900px;     /* use max-width so it stays centered on all screen sizes */
+  width: 100%;
+  margin: 0 auto;       /* left and right margins absorb all free space equally */
+  display: block;       /* ensure block layout (default for div, but good to be explicit) */
+}</pre>
+
+      <div class="why">
+        <strong>Why it breaks:</strong> <code>margin:0 auto</code> only centers block elements
+        inside a block or flow context. If the parent is <code>display:flex</code>,
+        auto margins are absorbed differently. Using <code>max-width</code> instead of a
+        fixed <code>width</code> ensures it also works on smaller screens.
+      </div>
+    </div>
+
+    <!-- ══ Bug 2 ══ -->
+    <div class="bug-card">
+      <p class="bug-number">Bug 02</p>
+      <h2>Expected 50px gap between two paragraphs but getting 30px</h2>
+
+      <span class="label label-broken">Broken CSS</span>
+      <pre class="broken">
+.para-1 { margin-bottom: 30px; }
+.para-2 { margin-top: 20px;   }
+/* ❌ Expected: 30 + 20 = 50px ... actual result: 30px */</pre>
+
+      <span class="label label-fixed">Fixed CSS</span>
+      <pre class="fixed">
+/* Option A: use only one margin */
+.para-1 { margin-bottom: 50px; }
+.para-2 { margin-top: 0; }
+
+/* Option B: prevent collapse by adding a border/padding to parent */
+.parent { overflow: hidden; }    /* creates a new block formatting context */
+
+/* Option C: use flexbox on the parent (flex containers don't collapse margins) */
+.parent { display: flex; flex-direction: column; gap: 50px; }</pre>
+
+      <div class="why">
+        <strong>Why it breaks — Margin Collapse:</strong> When two vertical margins
+        (top/bottom) of adjacent block elements meet, the browser uses the LARGER
+        of the two values, NOT the sum. This is called <em>margin collapsing</em>
+        and only happens in the vertical direction between block elements in normal flow.
+        Horizontal margins, flex children, and grid items do NOT collapse.
+      </div>
+    </div>
+
+    <!-- ══ Bug 3 ══ -->
+    <div class="bug-card">
+      <p class="bug-number">Bug 03</p>
+      <h2>Setting <code>height:50%</code> on a div renders as height:0</h2>
+
+      <span class="label label-broken">Broken CSS</span>
+      <pre class="broken">
+.child {
+  height: 50%;    /* ❌ 50% of what? Parent has no defined height! */
+  background: red;
+}
+/* Parent: <div class="parent"> has no height set */</pre>
+
+      <span class="label label-fixed">Fixed CSS</span>
+      <pre class="fixed">
+/* Option A: give parent an explicit height */
+.parent { height: 400px; }
+.child  { height: 50%; }   /* ✅ now 50% of 400px = 200px */
+
+/* Option B: use min-height on parent */
+.parent { min-height: 400px; }
+
+/* Option C: use viewport units (no parent height needed) */
+.child  { height: 50vh; }  /* 50% of viewport height */</pre>
+
+      <div class="why">
+        <strong>Why it breaks:</strong> Percentage heights are resolved relative to the
+        parent's <em>explicit</em> height. If the parent has <code>height:auto</code>
+        (the default — height grows to fit content), the browser cannot calculate
+        a percentage of an unknown value, so it defaults to <code>0</code>.
+      </div>
+    </div>
+
+    <!-- ══ Bug 4 ══ -->
+    <div class="bug-card">
+      <p class="bug-number">Bug 04</p>
+      <h2><code>padding:-10px</code> is silently ignored</h2>
+
+      <span class="label label-broken">Broken CSS</span>
+      <pre class="broken">
+.box {
+  padding: -10px;   /* ❌ INVALID — negative padding does not exist in CSS */
+}</pre>
+
+      <span class="label label-fixed">Fixed CSS</span>
+      <pre class="fixed">
+.box {
+  padding: 0;             /* ✅ remove padding entirely */
+  /* OR use margin to create spacing outside: */
+  margin: -10px;          /* negative MARGIN is valid and pulls element inward */
+}</pre>
+
+      <div class="why">
+        <strong>Why it breaks:</strong> CSS does not allow negative padding values.
+        The CSS specification defines padding as always ≥ 0. A negative padding
+        rule is invalid and the browser silently discards the entire declaration.
+        Negative <code>margin</code> is valid and can be used to pull elements or
+        overlap them — but use it carefully.
+      </div>
+    </div>
+
+    <!-- ══ Bug 5 ══ -->
+    <div class="bug-card">
+      <p class="bug-number">Bug 05</p>
+      <h2>Button <code>width:200px</code> has no effect</h2>
+
+      <span class="label label-broken">Broken CSS</span>
+      <pre class="broken">
+button {
+  display: inline;   /* ❌ inline elements ignore explicit width/height */
+  width: 200px;
+}</pre>
+
+      <span class="label label-fixed">Fixed CSS</span>
+      <pre class="fixed">
+button {
+  display: inline-block;  /* ✅ or display:block — both respect width/height */
+  width: 200px;
+}
+
+/*
+  NOTE: Browsers actually default buttons to display:inline-block,
+  so this bug most commonly appears on <a>, <span>, or <label> elements
+  that someone has manually changed to display:inline.
+*/</pre>
+
+      <div class="why">
+        <strong>Why it breaks:</strong> CSS defines three main display types:
+        <code>inline</code> — flows with text; ignores <code>width</code>, <code>height</code>,
+        and top/bottom margins.
+        <code>inline-block</code> — flows with text but RESPECTS width/height and all margins.
+        <code>block</code> — takes full width; respects all box model properties.
+        Width and height only apply to elements in block or inline-block formatting context.
+      </div>
+    </div>
+
+    <!-- ══ Bug 6 ══ -->
+    <div class="bug-card">
+      <p class="bug-number">Bug 06</p>
+      <h2>Colour in external stylesheet overridden by <code>&lt;style&gt;</code> tag — or vice versa</h2>
+
+      <span class="label label-broken">Broken CSS</span>
+      <pre class="broken">
+/* external stylesheet (loaded first via &lt;link&gt;): */
+p { color: red; }
+
+/* &lt;style&gt; tag in &lt;head&gt; (loaded AFTER the linked file): */
+p { color: blue; }   /* ← this wins because of source ORDER, not specificity */
+/* ❌ red is never shown, even though it's in the "official" stylesheet */</pre>
+
+      <span class="label label-fixed">Fixed CSS</span>
+      <pre class="fixed">
+/* Option A: add !important to the rule you want to enforce */
+/* external stylesheet: */
+p { color: red !important; }   /* ✅ !important overrides source order */
+
+/* Option B: increase specificity in the stylesheet */
+/* external stylesheet: */
+body p { color: red; }         /* specificity 0,0,2 beats plain p (0,0,1) */
+
+/* Option C (best practice): consolidate all styles into one CSS file
+   and remove the &lt;style&gt; tag to avoid source-order confusion. */</pre>
+
+      <div class="why">
+        <strong>Why it breaks — CSS Cascade and Source Order:</strong>
+        When two rules have the <em>same specificity</em>, the one declared
+        <em>later in the document</em> wins. A <code>&lt;style&gt;</code> tag in
+        <code>&lt;head&gt;</code> is parsed after a <code>&lt;link&gt;</code> to an
+        external stylesheet (assuming normal HTML order), so its rules always
+        override the linked stylesheet for equal-specificity conflicts.
+      </div>
+    </div>
+
+    <!-- ══ Bug 7 ══ -->
+    <div class="bug-card">
+      <p class="bug-number">Bug 07</p>
+      <h2>Parent div collapses to <code>height:0</code> after floating children</h2>
+
+      <span class="label label-broken">Broken CSS</span>
+      <pre class="broken">
+.parent {
+  background: lightblue;
+  /* ❌ Parent height = 0 because floated children are removed
+        from normal flow — the parent has nothing to "contain" */
+}
+.child {
+  float: left;
+  width: 200px;
+  height: 100px;
+  background: coral;
+}</pre>
+
+      <span class="label label-fixed">Fixed CSS</span>
+      <pre class="fixed">
+/* Option A: overflow:hidden creates a Block Formatting Context (BFC)
+   which forces the parent to contain its floated children */
+.parent {
+  background: lightblue;
+  overflow: hidden;   /* ✅ clearfix via BFC */
+}
+
+/* Option B: classic clearfix pseudo-element */
+.parent::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Option C (modern): use Flexbox or Grid instead of floats */
+.parent { display: flex; }
+.child  { /* no float needed */ }</pre>
+
+      <div class="why">
+        <strong>Why it breaks — Float Collapse:</strong> Floated elements are
+        removed from the normal document flow. The parent element sees them as
+        having zero height because they don't participate in its flow.
+        <code>overflow:hidden</code> (or any value other than <code>visible</code>)
+        creates a new Block Formatting Context that forces the parent to wrap
+        around its floated descendants.
+      </div>
+    </div>
+
+    <!-- ══ Bug 8 ══ -->
+    <div class="bug-card">
+      <p class="bug-number">Bug 08</p>
+      <h2><code>nav a:hover</code> colour not applying — specificity conflict</h2>
+
+      <span class="label label-broken">Broken CSS</span>
+      <pre class="broken">
+/* Rule 1 — higher specificity, declared later */
+.main-nav a {
+  color: white;     /* specificity: 0,1,1 — wins over Rule 2 */
+}
+
+/* Rule 2 — lower specificity, declared after (but still loses) */
+nav a:hover {
+  color: teal;      /* specificity: 0,0,2 — LOSES to .main-nav a */
+  /* ❌ hover never turns teal because .main-nav a (score 0,1,1)
+        always overrides nav a:hover (score 0,0,2) */
+}</pre>
+
+      <span class="label label-fixed">Fixed CSS</span>
+      <pre class="fixed">
+/* Fix: match or exceed the specificity of the base rule */
+
+/* Option A: add a class to the hover rule to match specificity */
+.main-nav a:hover {
+  color: teal;      /* specificity: 0,1,2 ✅ — beats .main-nav a (0,1,1) */
+}
+
+/* Option B: !important (use sparingly) */
+nav a:hover {
+  color: teal !important;  /* overrides all non-!important rules */
+}
+
+/* Option C (best): refactor so base + hover use consistent selectors */
+.main-nav a        { color: white; }
+.main-nav a:hover  { color: teal;  }  /* ✅ consistent, predictable */</pre>
+
+      <div class="why">
+        <strong>Why it breaks — Specificity:</strong>
+        CSS specificity is calculated as <code>(a, b, c)</code>:
+        <code>a</code> = IDs, <code>b</code> = classes/attributes/pseudo-classes,
+        <code>c</code> = elements/pseudo-elements.
+        <br>
+        <code>.main-nav a</code> = (0, 1, 1) — one class + one element.
+        <code>nav a:hover</code> = (0, 0, 2) — zero classes (pseudo-classes count!), wait:
+        actually <code>:hover</code> is a pseudo-class so it IS a class-level selector,
+        making <code>nav a:hover</code> = (0, 1, 1). The TIE then goes to source order.
+        <br>
+        The reliable fix is to keep hover selectors at the same or higher specificity
+        as the base rule.
+      </div>
+    </div>
+
+  </div><!-- /.bug-list -->
+
+</body>
+</html>
