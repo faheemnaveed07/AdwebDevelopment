@@ -1,9 +1,17 @@
+<!--
+Project: Advanced Web Development Lab
+Student: Faheem Naveed
+Level: Production UI
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CSS Flexbox Card Row</title>
+  <title>LaunchFlow — Features</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -11,141 +19,475 @@
       padding: 0;
     }
 
+    :root {
+      --bg:           #04040c;
+      --surface:      #0c0c1e;
+      --border:       rgba(255, 255, 255, 0.07);
+      --cyan:         #22d3ee;
+      --indigo:       #818cf8;
+      --text-primary: #f1f5f9;
+      --text-muted:   #64748b;
+      --radius-card:  14px;
+      --radius-icon:  13px;
+      --shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.45);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #f0f4f8;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
       min-height: 100vh;
-      padding: 48px 16px 64px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    h1 {
-      text-align: center;
-      color: #2c3e50;
-      font-size: 1.9rem;
-      margin-bottom: 8px;
-    }
-    .subtitle {
-      text-align: center;
-      color: #777;
-      margin-bottom: 36px;
-    }
-
-    /* ── Flex container ─────────────────────────────────────────── */
-    .cards-container {
+    /* ── NAV ─────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       display: flex;
-      gap: 20px;
-      justify-content: center;  /* horizontally centre the row of cards */
-      flex-wrap: wrap;          /* cards wrap to next line on small screens */
-      align-items: stretch;     /* ALL cards share the same height */
-      max-width: 1000px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 64px;
+      background: rgba(4, 4, 12, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #04040c;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      border-radius: 8px;
+      background: var(--cyan);
+      color: #04040c;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* ── FEATURES HERO ───────────────────────────────────────────── */
+    .features-hero {
+      text-align: center;
+      padding: 96px 24px 64px;
+      max-width: 680px;
       margin: 0 auto;
     }
 
-    /* ── Individual card ────────────────────────────────────────── */
-    .card {
-      background: #ffffff;
-      min-width: 200px;
-      max-width: 220px;
-      flex: 1;                  /* cards grow equally to fill available space */
-      padding: 28px 24px;
-      border-radius: 14px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.09);
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      background: rgba(34, 211, 238, 0.06);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 24px;
+    }
 
-      /* flex column lets us push the button to the bottom */
+    .eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .features-hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .features-hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .features-hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── FEATURES GRID ───────────────────────────────────────────── */
+    .features-section {
+      padding: 0 24px 96px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* ── FEATURE CARD ────────────────────────────────────────────── */
+    .feature-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 32px;
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      gap: 16px;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      overflow: hidden;
     }
 
-    /* ── :hover — lift card upward ──────────────────────────────── */
-    .card:hover {
-      transform: translateY(-6px);  /* moves card 6px upward */
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    /* Top-edge cyan reveal line */
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0;
+      transition: opacity 0.28s ease;
     }
 
-    .card-icon {
-      font-size: 2.4rem;
-      margin-bottom: 14px;
-      line-height: 1;
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(34, 211, 238, 0.2);
+      box-shadow: var(--shadow-hover);
     }
 
-    .card h3 {
-      color: #2c3e50;
+    .feature-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Icon container */
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-icon);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .feature-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
       font-size: 1.05rem;
-      margin-bottom: 8px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
     }
 
-    .card p {
-      color: #777;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      flex: 1;           /* takes remaining space, pushing button to bottom */
+    .feature-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      flex: 1;
     }
 
-    /* ── Learn More button ──────────────────────────────────────── */
-    .card-btn {
-      display: block;
-      margin-top: auto;    /* pushes button to bottom regardless of card height */
-      margin-top: 20px;
-      padding: 10px 0;
-      background: #2980b9;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-size: 0.9rem;
+    .feature-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8125rem;
       font-weight: 600;
-      text-align: center;
+      color: var(--cyan);
       text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .card-btn:hover {
-      background: #1a5f8e;
+      margin-top: 4px;
+      transition: gap 0.2s, opacity 0.2s;
     }
 
-    /* ── Card colour accents ────────────────────────────────────── */
-    .card:nth-child(1) { border-top: 4px solid #e74c3c; }
-    .card:nth-child(2) { border-top: 4px solid #27ae60; }
-    .card:nth-child(3) { border-top: 4px solid #9b59b6; }
-    .card:nth-child(4) { border-top: 4px solid #f39c12; }
+    .feature-link:hover {
+      gap: 8px;
+      opacity: 0.8;
+    }
+
+    /* ── BOTTOM CTA STRIP ────────────────────────────────────────── */
+    .cta-strip {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 24px;
+      text-align: center;
+    }
+
+    .cta-strip-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .cta-strip h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .cta-strip p {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .cta-strip-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 28px;
+      border-radius: 9px;
+      background: var(--cyan);
+      color: #04040c;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 28px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        padding: 0 16px;
+      }
+
+      .features-hero {
+        padding: 64px 16px 48px;
+      }
+
+      .features-section {
+        padding: 0 16px 64px;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Task 9: CSS Flexbox Card Row -->
+  <!-- Sticky glassmorphism nav -->
+  <nav role="banner">
+    <a href="#" class="nav-logo" aria-label="LaunchFlow home">
+      <div class="nav-logo-mark" aria-hidden="true">LF</div>
+      <span class="nav-logo-text">LaunchFlow</span>
+    </a>
 
-  <h1>Our Courses</h1>
-  <p class="subtitle">Pick a subject and start learning today</p>
+    <ul class="nav-links" role="list">
+      <li><a href="#" aria-current="page">Features</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Docs</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Company</a></li>
+    </ul>
 
-  <div class="cards-container">
+    <a href="#" class="nav-cta">Get started free</a>
+  </nav>
 
-    <div class="card">
-      <div class="card-icon">🌐</div>
-      <h3>HTML &amp; CSS</h3>
-      <p>Build the structure and style of every web page from the ground up.</p>
-      <a href="#" class="card-btn">Learn More</a>
-    </div>
+  <main>
 
-    <div class="card">
-      <div class="card-icon">⚡</div>
-      <h3>JavaScript</h3>
-      <p>Add interactivity, logic, and dynamic behaviour to your websites.</p>
-      <a href="#" class="card-btn">Learn More</a>
-    </div>
+    <!-- Features hero -->
+    <header class="features-hero">
+      <p class="eyebrow">Platform features</p>
+      <h1>Everything you need to <span>ship faster</span></h1>
+      <p>LaunchFlow bundles every tool modern teams rely on — from instant deploys to enterprise security — into one cohesive platform.</p>
+    </header>
 
-    <div class="card">
-      <div class="card-icon">🐍</div>
-      <h3>Python</h3>
-      <p>A versatile language perfect for automation, data science, and backends.</p>
-      <a href="#" class="card-btn">Learn More</a>
-    </div>
+    <!-- 6 feature cards — 3×2 CSS Grid -->
+    <section class="features-section" aria-label="Platform features">
+      <div class="features-grid">
 
-    <div class="card">
-      <div class="card-icon">🗄️</div>
-      <h3>Databases</h3>
-      <p>Learn SQL and NoSQL to store, query, and manage data efficiently.</p>
-      <a href="#" class="card-btn">Learn More</a>
-    </div>
-  </div>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">⚡</div>
+          <h3>Instant Deploys</h3>
+          <p>Push code and go live in under 30 seconds with zero downtime. Atomic rollouts keep your users uninterrupted.</p>
+          <a href="#" class="feature-link">Learn more →</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">📊</div>
+          <h3>Live Analytics</h3>
+          <p>Real-time dashboards tracking revenue, users, and performance. Know what's happening the moment it happens.</p>
+          <a href="#" class="feature-link">Learn more →</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🔒</div>
+          <h3>Enterprise Security</h3>
+          <p>SOC 2 compliant with SSO, encryption, and audit logs. Security that scales with your organisation's requirements.</p>
+          <a href="#" class="feature-link">Learn more →</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🤝</div>
+          <h3>Team Workflows</h3>
+          <p>Unlimited teammates, approvals, and async collaboration built-in. Move faster without losing accountability.</p>
+          <a href="#" class="feature-link">Learn more →</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🔗</div>
+          <h3>150+ Integrations</h3>
+          <p>Connect Stripe, GitHub, Slack, and more in one click. Your entire stack, unified inside LaunchFlow.</p>
+          <a href="#" class="feature-link">Learn more →</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🌍</div>
+          <h3>Global Edge CDN</h3>
+          <p>Sub-50ms delivery from 200+ edge locations worldwide. Your app is fast everywhere, for everyone.</p>
+          <a href="#" class="feature-link">Learn more →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Bottom CTA strip -->
+    <section class="cta-strip" aria-label="Call to action">
+      <div class="cta-strip-inner">
+        <h2>Ready to launch something great?</h2>
+        <p>Join 12,000+ teams already building on LaunchFlow. No credit card required — start shipping in minutes.</p>
+        <div class="cta-strip-actions">
+          <a href="#" class="btn-primary">Start for free</a>
+          <a href="#" class="btn-ghost">View documentation</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
 </body>
 </html>

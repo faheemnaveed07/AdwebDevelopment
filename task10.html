@@ -1,254 +1,871 @@
+<!--
+Project: Advanced Web Development Lab
+Student: Faheem Naveed
+Level: Production UI
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech Insights — Blog</title>
+  <title>Tech Insights by Faheem Naveed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
+    /* ── RESET & BASE ──────────────────────────────────────────────── */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    body {
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      background: #f0f4f8;
-      color: #2c3e50;
-      line-height: 1.7;
+    :root {
+      --bg:          #04040c;
+      --surface-1:   #0c0c1e;
+      --surface-2:   #080814;
+      --cyan:        #22d3ee;
+      --indigo:      #818cf8;
+      --text-head:   #f1f5f9;
+      --text-body:   #94a3b8;
+      --text-meta:   #64748b;
+      --border:      rgba(255,255,255,0.07);
+      --radius:      14px;
+      --shadow:      0 20px 50px rgba(0,0,0,0.4);
     }
 
-    /* ── HEADER ─────────────────────────────────────────────────── */
-    header {
-      background: #1a1a2e;
-      padding: 0 40px;
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-body);
+      line-height: 1.7;
+      min-height: 100vh;
     }
-    header .header-inner {
-      max-width: 1100px;
+
+    /* ── NAV ───────────────────────────────────────────────────────── */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 4, 12, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
       margin: 0 auto;
+      padding: 0 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       min-height: 64px;
+      gap: 24px;
     }
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #7ed6df;
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text-head);
       text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    header nav ul {
+
+    .nav-logo span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
       list-style: none;
       display: flex;
+      align-items: center;
       gap: 4px;
     }
-    header nav a {
-      color: #b2bec3;
+
+    .nav-links a {
+      color: var(--text-body);
       text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
       padding: 8px 14px;
-      border-radius: 4px;
-      font-size: 0.9rem;
+      border-radius: 8px;
       transition: color 0.2s, background 0.2s;
     }
-    header nav a:hover {
-      color: #7ed6df;
-      background: #16213e;
+
+    .nav-links a:hover {
+      color: var(--text-head);
+      background: rgba(255,255,255,0.06);
     }
 
-    /* ── PAGE WRAPPER ────────────────────────────────────────────── */
-    .page-wrapper {
-      max-width: 1100px;
-      margin: 40px auto;
-      padding: 0 24px;
+    .btn-subscribe {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cyan);
+      color: #04040c;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.2s, transform 0.15s;
     }
 
-    /* ── MAIN: flexbox 2-column layout ──────────────────────────── */
-    main {
+    .btn-subscribe:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ──────────────────────────────────────────────────────── */
+    .hero {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 80px 32px 64px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(34,211,238,0.08);
+      border: 1px solid rgba(34,211,238,0.2);
+      border-radius: 100px;
+      padding: 5px 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5vw, 3.75rem);
+      color: var(--text-head);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      max-width: 720px;
+      margin: 0 auto 20px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-meta);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      line-height: 1.65;
+    }
+
+    .search-wrap {
       display: flex;
-      gap: 32px;
-      align-items: flex-start;  /* don't stretch sidebar to article height */
+      align-items: center;
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px 4px 4px 16px;
+      gap: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    /* ── ARTICLE — primary content (flex:3 takes 75% of space) ──── */
-    article {
-      flex: 3;
-      background: #fff;
-      border-radius: 12px;
+    .search-wrap:focus-within {
+      border-color: rgba(34,211,238,0.35);
+      box-shadow: 0 0 0 3px rgba(34,211,238,0.08);
+    }
+
+    .search-icon {
+      color: var(--text-meta);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      color: var(--text-head);
+      padding: 10px 0;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-meta);
+    }
+
+    .search-btn {
+      background: var(--cyan);
+      color: #04040c;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+
+    .search-btn:hover { opacity: 0.88; }
+
+    /* ── SECTION WRAPPER ───────────────────────────────────────────── */
+    .section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 32px 80px;
+    }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-meta);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── CATEGORY BADGE ────────────────────────────────────────────── */
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(34,211,238,0.10);
+      border: 1px solid rgba(34,211,238,0.20);
+      border-radius: 100px;
+      padding: 4px 11px;
+    }
+
+    /* ── FEATURED CARD ─────────────────────────────────────────────── */
+    .featured-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    article img {
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
-      display: block;
+
+    .featured-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
     }
-    .article-body {
-      padding: 28px 32px 36px;
+
+    .featured-gradient {
+      height: 280px;
+      background: linear-gradient(
+        135deg,
+        #0e1a3a 0%,
+        #0a2540 25%,
+        #053b4a 55%,
+        #0c4a6e 75%,
+        #164e63 100%
+      );
+      position: relative;
+      overflow: hidden;
     }
-    .article-body h2 {
-      font-size: 1.5rem;
-      margin-bottom: 10px;
-      color: #1a1a2e;
+
+    .featured-gradient::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 30% 40%, rgba(34,211,238,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 80% 70%, rgba(129,140,248,0.14) 0%, transparent 60%);
     }
-    .article-meta {
-      font-size: 0.82rem;
-      color: #999;
-      margin-bottom: 18px;
+
+    .featured-gradient::after {
+      content: '</>';
+      font-family: 'Syne', monospace;
+      font-weight: 800;
+      font-size: 5rem;
+      color: rgba(34,211,238,0.12);
+      position: absolute;
+      bottom: 16px;
+      right: 32px;
+      letter-spacing: -0.04em;
+      line-height: 1;
     }
-    .article-body p {
-      color: #555;
+
+    .featured-body {
+      padding: 32px 36px 36px;
+    }
+
+    .featured-body .badge {
+      margin-bottom: 16px;
+    }
+
+    .featured-body h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      color: var(--text-head);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
       margin-bottom: 14px;
     }
 
-    /* ── ASIDE — sidebar (flex:1 takes 25% of space) ─────────────── */
-    aside {
-      flex: 1;
-      background: #fff;
-      border-radius: 12px;
-      padding: 24px 20px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-    }
-    aside h3 {
-      font-size: 1rem;
-      color: #1a1a2e;
-      border-bottom: 2px solid #7ed6df;
-      padding-bottom: 8px;
+    .meta {
+      font-size: 0.75rem;
+      color: var(--text-meta);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
       margin-bottom: 16px;
     }
-    aside ul {
-      list-style: none;
+
+    .meta-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--text-meta);
+      flex-shrink: 0;
     }
-    aside ul li {
-      border-bottom: 1px solid #f0f4f8;
-      padding: 10px 0;
+
+    .excerpt {
+      font-size: 0.9375rem;
+      color: var(--text-body);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 680px;
     }
-    aside ul li:last-child { border-bottom: none; }
-    aside ul li a {
-      color: #2c3e50;
+
+    .read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--cyan);
+      font-size: 0.875rem;
+      font-weight: 600;
       text-decoration: none;
+      transition: gap 0.2s, opacity 0.2s;
+    }
+
+    .read-link:hover {
+      opacity: 0.8;
+      gap: 10px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ── BLOG CARDS GRID ───────────────────────────────────────────── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .blog-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+    }
+
+    /* Gradient headers — each card gets its own palette */
+    .card-gradient {
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-gradient::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Card 1 — CSS / teal-purple */
+    .card-gradient--css {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0c2340 100%);
+    }
+    .card-gradient--css::before {
+      background:
+        radial-gradient(ellipse 80% 70% at 20% 30%, rgba(129,140,248,0.25) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 55% at 85% 75%, rgba(34,211,238,0.15) 0%, transparent 60%);
+    }
+    .card-gradient--css::after {
+      content: '{ }';
+      font-family: 'Syne', monospace;
+      font-weight: 800;
+      font-size: 2.8rem;
+      color: rgba(129,140,248,0.18);
+      position: absolute;
+      bottom: 12px;
+      right: 20px;
+      line-height: 1;
+    }
+
+    /* Card 2 — JavaScript / amber-orange */
+    .card-gradient--js {
+      background: linear-gradient(135deg, #1a1207 0%, #261a00 50%, #1a1500 100%);
+    }
+    .card-gradient--js::before {
+      background:
+        radial-gradient(ellipse 75% 65% at 25% 35%, rgba(251,191,36,0.2) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 50% at 80% 80%, rgba(245,158,11,0.12) 0%, transparent 60%);
+    }
+    .card-gradient--js::after {
+      content: 'JS';
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 3.5rem;
+      color: rgba(251,191,36,0.14);
+      position: absolute;
+      bottom: 8px;
+      right: 20px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    /* Card 3 — HTML / red-coral */
+    .card-gradient--html {
+      background: linear-gradient(135deg, #1a0a08 0%, #2d1007 50%, #1a0d0a 100%);
+    }
+    .card-gradient--html::before {
+      background:
+        radial-gradient(ellipse 80% 70% at 20% 30%, rgba(239,68,68,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 55% at 82% 78%, rgba(249,115,22,0.14) 0%, transparent 60%);
+    }
+    .card-gradient--html::after {
+      content: '<h>';
+      font-family: 'Syne', monospace;
+      font-weight: 800;
+      font-size: 2.6rem;
+      color: rgba(239,68,68,0.16);
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      line-height: 1;
+    }
+
+    .card-body {
+      padding: 22px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body .badge {
+      margin-bottom: 14px;
+      align-self: flex-start;
+    }
+
+    .card-body h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-head);
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .card-body .meta {
+      margin-bottom: 12px;
+    }
+
+    .card-body .excerpt {
+      font-size: 0.845rem;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    /* ── NEWSLETTER STRIP ──────────────────────────────────────────── */
+    .newsletter-strip {
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 32px;
+      margin-top: 16px;
+    }
+
+    .newsletter-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .newsletter-inner .badge {
+      margin-bottom: 20px;
+    }
+
+    .newsletter-inner h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--text-head);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .newsletter-inner p {
+      color: var(--text-meta);
       font-size: 0.9rem;
-      line-height: 1.4;
-      transition: color 0.2s;
+      margin-bottom: 28px;
+      line-height: 1.6;
     }
-    aside ul li a:hover {
-      color: #0abde3;
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 5px 5px 5px 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    aside ul li .post-date {
-      display: block;
+
+    .newsletter-form:focus-within {
+      border-color: rgba(34,211,238,0.35);
+      box-shadow: 0 0 0 3px rgba(34,211,238,0.08);
+    }
+
+    .newsletter-form input[type="email"] {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      color: var(--text-head);
+      padding: 10px 0;
+      min-width: 0;
+    }
+
+    .newsletter-form input[type="email"]::placeholder {
+      color: var(--text-meta);
+    }
+
+    .newsletter-form button {
+      background: var(--cyan);
+      color: #04040c;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .newsletter-form button:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .newsletter-note {
+      margin-top: 14px;
       font-size: 0.75rem;
-      color: #aaa;
-      margin-top: 2px;
+      color: var(--text-meta);
     }
 
-    /* ── FOOTER ─────────────────────────────────────────────────── */
+    /* ── FOOTER ────────────────────────────────────────────────────── */
     footer {
-      background: #1a1a2e;
-      color: #b2bec3;
-      text-align: center;    /* centered copyright */
-      padding: 24px 16px;
-      font-size: 0.88rem;
-      margin-top: 48px;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 32px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    /* ── RESPONSIVE: single column below 768px ───────────────────── */
-    @media (max-width: 768px) {
-      main {
-        flex-direction: column; /* stack article + aside vertically */
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-head);
+      text-decoration: none;
+    }
+
+    .footer-logo span { color: var(--cyan); }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--text-meta);
+    }
+
+    /* ── RESPONSIVE ────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-      article, aside {
+    }
+
+    @media (max-width: 640px) {
+      .nav-links,
+      .btn-subscribe {
+        display: none;
+      }
+
+      .hero {
+        padding: 56px 24px 48px;
+        text-align: left;
+      }
+
+      .hero h1 { text-align: left; }
+      .hero-sub { text-align: left; }
+      .search-wrap { margin: 0; }
+
+      .section {
+        padding: 0 24px 56px;
+      }
+
+      .featured-body {
+        padding: 24px;
+      }
+
+      .featured-gradient {
+        height: 200px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter-strip {
+        padding: 48px 24px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .newsletter-form button {
         width: 100%;
+        padding: 13px;
+      }
+
+      footer {
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Task 10: Responsive Page Layout — semantic HTML + 2-column flex -->
-
-  <!-- ── header: logo and nav using semantic <header> element ────── -->
+  <!-- ── NAV ──────────────────────────────────────────────────────── -->
   <header>
-    <div class="header-inner">
-      <a href="#" class="logo">Tech Insights</a>
-      <nav aria-label="Primary">
-        <ul>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">Tech<span>Insights</span></a>
+        <ul class="nav-links" role="list">
           <li><a href="#">Home</a></li>
           <li><a href="#">Articles</a></li>
           <li><a href="#">Topics</a></li>
           <li><a href="#">About</a></li>
         </ul>
-      </nav>
-    </div>
+        <a href="#newsletter" class="btn-subscribe">Subscribe Free</a>
+      </div>
+    </nav>
   </header>
 
-  <!-- ── main page content ────────────────────────────────────────── -->
-  <div class="page-wrapper">
-    <main>
+  <!-- ── HERO ─────────────────────────────────────────────────────── -->
+  <section class="hero" aria-label="Blog introduction">
+    <span class="hero-eyebrow">The Developer Blog</span>
+    <h1>Sharpen your craft,<br><em>one article at a time.</em></h1>
+    <p class="hero-sub">Deep dives into CSS, JavaScript, HTML, and the fundamentals that separate good developers from great ones.</p>
+    <form class="search-wrap" role="search" aria-label="Search articles">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input
+        class="search-input"
+        type="search"
+        name="q"
+        placeholder="Search articles, topics, or tags…"
+        aria-label="Search"
+      >
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+  </section>
 
-      <!--
-        <article> is for self-contained, independently distributable content
-        like a blog post, news story, or forum post.
-        It has semantic meaning — a screen reader knows this is the MAIN content.
-      -->
-      <article>
-        <img
-          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&q=80"
-          alt="Lines of code on a monitor in a dark room">
+  <!-- ── FEATURED ARTICLE ─────────────────────────────────────────── -->
+  <section class="section" aria-labelledby="featured-label">
+    <p class="section-label" id="featured-label">Featured Article</p>
 
-        <div class="article-body">
-          <h2>Why Every Developer Should Learn CSS Grid in 2024</h2>
-          <p class="article-meta">By Faheem Naveed &nbsp;·&nbsp; June 14, 2025 &nbsp;·&nbsp; 5 min read</p>
+    <article class="featured-card">
+      <div class="featured-gradient" role="img" aria-label="CSS Grid decorative header"></div>
+      <div class="featured-body">
+        <span class="badge">CSS</span>
+        <h2>Why Every Developer Should Learn CSS Grid in 2025</h2>
+        <p class="meta">
+          <span>By Faheem Naveed</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <time datetime="2025-06-14">June 14, 2025</time>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span>5 min read</span>
+        </p>
+        <p class="excerpt">
+          CSS Grid has transformed how developers approach page layout. Unlike older techniques
+          that relied on floats or complex positioning hacks, Grid provides a true two-dimensional
+          system — giving you simultaneous control over columns and rows. Whether you are building
+          a photography portfolio, a data dashboard, or a marketing landing page, Grid's
+          <code>repeat()</code>, <code>minmax()</code>, and auto-placement algorithms save hours
+          of manual positioning and make responsive design dramatically easier.
+        </p>
+        <a href="#" class="read-link" aria-label="Read full article: Why Every Developer Should Learn CSS Grid in 2025">
+          Read Article →
+        </a>
+      </div>
+    </article>
+  </section>
 
-          <p>
-            CSS Grid has transformed how developers approach page layout. Unlike older
-            techniques that relied on floats or tables, Grid provides a true
-            two-dimensional layout system — controlling both columns AND rows simultaneously.
+  <!-- ── BLOG CARDS ────────────────────────────────────────────────── -->
+  <section class="section" aria-labelledby="latest-label">
+    <p class="section-label" id="latest-label">Latest Articles</p>
+
+    <div class="cards-grid">
+
+      <!-- Card 1 -->
+      <article class="blog-card">
+        <div class="card-gradient card-gradient--css" role="img" aria-label="Flexbox decorative header"></div>
+        <div class="card-body">
+          <span class="badge">CSS</span>
+          <h3>Mastering Flexbox: Complete Visual Guide</h3>
+          <p class="meta">
+            <span>Faheem Naveed</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <time datetime="2025-06-10">June 10, 2025</time>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>4 min read</span>
           </p>
-          <p>
-            Whether you are building a photography portfolio, a data dashboard, or a
-            marketing landing page, CSS Grid's repeat(), minmax(), and auto-placement
-            algorithms save hours of manual positioning. Combined with Flexbox for
-            component-level alignment, you have a powerful pair of tools for any layout task.
+          <p class="excerpt">
+            From <code>align-items</code> to <code>flex-grow</code>, this visual walkthrough
+            covers every Flexbox property with interactive diagrams so the concept actually
+            sticks the first time.
           </p>
+          <a href="#" class="read-link" aria-label="Read: Mastering Flexbox">Read More →</a>
         </div>
       </article>
 
-      <!--
-        <aside> is for content tangentially related to the main content —
-        sidebars, related links, author bios, ads. Semantically different from <div>.
-      -->
-      <aside aria-label="Recent posts">
-        <h3>Recent Posts</h3>
-        <ul>
-          <li>
-            <a href="#">Mastering Flexbox: A Complete Visual Guide</a>
-            <span class="post-date">June 10, 2025</span>
-          </li>
-          <li>
-            <a href="#">JavaScript Promises vs. Async/Await Explained</a>
-            <span class="post-date">June 6, 2025</span>
-          </li>
-          <li>
-            <a href="#">10 HTML Semantic Tags You Should Be Using</a>
-            <span class="post-date">May 30, 2025</span>
-          </li>
-          <li>
-            <a href="#">How Browser Rendering Works — Step by Step</a>
-            <span class="post-date">May 24, 2025</span>
-          </li>
-          <li>
-            <a href="#">Responsive Images with srcset and sizes</a>
-            <span class="post-date">May 18, 2025</span>
-          </li>
-        </ul>
-      </aside>
+      <!-- Card 2 -->
+      <article class="blog-card">
+        <div class="card-gradient card-gradient--js" role="img" aria-label="JavaScript decorative header"></div>
+        <div class="card-body">
+          <span class="badge">JavaScript</span>
+          <h3>JavaScript Promises vs Async/Await</h3>
+          <p class="meta">
+            <span>Faheem Naveed</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <time datetime="2025-06-06">June 6, 2025</time>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>6 min read</span>
+          </p>
+          <p class="excerpt">
+            Both handle asynchronous operations, but they read and behave very differently.
+            Learn when to chain <code>.then()</code> and when <code>async/await</code> produces
+            cleaner, more maintainable code.
+          </p>
+          <a href="#" class="read-link" aria-label="Read: JavaScript Promises vs Async/Await">Read More →</a>
+        </div>
+      </article>
 
-    </main>
-  </div>
+      <!-- Card 3 -->
+      <article class="blog-card">
+        <div class="card-gradient card-gradient--html" role="img" aria-label="HTML decorative header"></div>
+        <div class="card-body">
+          <span class="badge">HTML</span>
+          <h3>10 HTML Semantic Tags You Should Be Using</h3>
+          <p class="meta">
+            <span>Faheem Naveed</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <time datetime="2025-05-30">May 30, 2025</time>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>3 min read</span>
+          </p>
+          <p class="excerpt">
+            Most developers reach for <code>&lt;div&gt;</code> out of habit. These ten semantic
+            elements — including <code>&lt;figure&gt;</code>, <code>&lt;details&gt;</code>, and
+            <code>&lt;mark&gt;</code> — improve accessibility and SEO with almost zero extra effort.
+          </p>
+          <a href="#" class="read-link" aria-label="Read: 10 HTML Semantic Tags">Read More →</a>
+        </div>
+      </article>
 
-  <!-- ── footer: centered copyright ───────────────────────────────── -->
+    </div>
+  </section>
+
+  <!-- ── NEWSLETTER STRIP ──────────────────────────────────────────── -->
+  <section class="newsletter-strip" id="newsletter" aria-labelledby="newsletter-heading">
+    <div class="newsletter-inner">
+      <span class="badge">Newsletter</span>
+      <h2 id="newsletter-heading">Get new articles in your inbox</h2>
+      <p>No spam, no noise — just one well-written article every week, straight to your inbox. Unsubscribe anytime.</p>
+      <form class="newsletter-form" aria-label="Email subscription form">
+        <input
+          type="email"
+          name="email"
+          placeholder="you@example.com"
+          aria-label="Email address"
+          required
+        >
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter-note">Join 1,200+ developers already subscribed. No spam, ever.</p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────────────────────────── -->
   <footer>
-    <p>&copy; 2025 Tech Insights. All rights reserved.</p>
+    <a href="#" class="footer-logo">Tech<span>Insights</span></a>
+    <p class="footer-copy">&copy; 2025 Tech Insights by Faheem Naveed. All rights reserved.</p>
   </footer>
+
 </body>
 </html>

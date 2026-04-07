@@ -1,144 +1,473 @@
+<!--
+Project: Advanced Web Development Lab
+Student: Faheem Naveed
+Level: Production UI
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Styled Navigation Menu</title>
+  <title>LaunchFlow — Ship Faster, Scale Further</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <style>
+    /* ── Reset & Base ──────────────────────────────────────────────── */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    :root {
+      --bg-body:       #04040c;
+      --nav-bg:        rgba(4, 4, 12, 0.85);
+      --accent-cyan:   #22d3ee;
+      --accent-indigo: #818cf8;
+      --text-muted:    #64748b;
+      --text-dim:      #94a3b8;
+      --text-bright:   #f1f5f9;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --radius-sm:     7px;
+      --radius-md:     10px;
+      --radius-lg:     14px;
+      --radius-btn:    9px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #f0f4f8;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-bright);
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ── Nav container ──────────────────────────────────────────── */
+    /* ── Sticky Nav ─────────────────────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
     nav {
-      background: #1a1a2e;  /* dark navy */
-      padding: 0 24px;
-    }
-
-    nav ul {
-      list-style: none;       /* remove default bullets */
-      display: flex;          /* horizontal layout */
+      display: flex;
       align-items: center;
-      gap: 0;
-      min-height: 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 64px;
+      gap: 32px;
     }
 
-    /* ── Logo — far left ────────────────────────────────────────── */
-    .logo {
-      font-size: 1.25rem;
+    /* ── Logo ───────────────────────────────────────────────────────── */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.65rem;
+      color: #04040c;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: 'Syne', sans-serif;
       font-weight: 700;
-      color: #7ed6df;
-      text-decoration: none;
-      padding: 18px 20px 18px 0;
-      letter-spacing: 0.5px;
+      font-size: 1.05rem;
+      color: var(--text-bright);
+      letter-spacing: -0.3px;
     }
 
-    /* ── Nav links ──────────────────────────────────────────────── */
-    nav ul li a {
-      display: block;         /* block makes the whole li-height clickable */
-      color: #e8eaf6;
-      text-decoration: none;
-      padding: 18px 18px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      border-bottom: 3px solid transparent;  /* space for active indicator */
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    /* ── :hover state ───────────────────────────────────────────── */
-    nav ul li a:hover {
-      background: #16213e;
-      color: #7ed6df;
-      border-bottom-color: #7ed6df;
-    }
-
-    /* ── .active class — highlights current page ────────────────── */
-    nav ul li a.active {
-      color: #7ed6df;
-      border-bottom-color: #7ed6df;
-      background: #16213e;
-    }
-
-    /* ── CTA button — pushed to the far right by margin-left:auto ── */
-    /* margin-left:auto on a flex child consumes all remaining space   */
-    /* pushing this element (and anything after it) to the right end.  */
-    .cta-item {
+    /* ── Center Nav Links ───────────────────────────────────────────── */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
       margin-left: auto;
     }
-    .cta-item a {
-      background: #0abde3 !important;
-      color: #1a1a2e !important;
-      border-radius: 6px;
-      padding: 10px 20px !important;
-      font-weight: 700 !important;
-      border-bottom: none !important;
+
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
     }
-    .cta-item a:hover {
-      background: #0793b8 !important;
+
+    .nav-links a:hover {
+      color: var(--text-bright);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-links a.active {
+      color: var(--accent-cyan);
+    }
+
+    /* ── Nav Right Actions ──────────────────────────────────────────── */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 7px 16px;
+      border-radius: var(--radius-btn);
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-bright);
+    }
+
+    .btn-cta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #04040c;
+      background: var(--accent-cyan);
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: var(--radius-btn);
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-cta:hover {
+      background: #67e8f9;
       transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(34, 211, 238, 0.35);
     }
 
-    /* ── Demo page content below nav ───────────────────────────── */
-    .page-content {
-      max-width: 860px;
-      margin: 60px auto;
-      padding: 0 24px;
+    /* ── Hero Section ───────────────────────────────────────────────── */
+    main {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 64px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      padding: 64px 32px;
+      z-index: 1;
     }
-    .page-content h1 { color: #2c3e50; margin-bottom: 14px; }
-    .page-content p  { color: #666; line-height: 1.7; }
 
-    /* ── Responsive: stack nav on small screens ─────────────────── */
-    @media (max-width: 600px) {
-      nav ul {
+    /* Dot-grid background pattern */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Gradient orb */
+    .hero-orb {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(ellipse at center,
+        rgba(34, 211, 238, 0.13) 0%,
+        rgba(129, 140, 248, 0.10) 40%,
+        transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      animation: orb-pulse 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes orb-pulse {
+      0%, 100% { transform: translateX(-50%) scale(1);   opacity: 1; }
+      50%       { transform: translateX(-50%) scale(1.08); opacity: 0.75; }
+    }
+
+    /* Hero content */
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 99px;
+      padding: 4px 14px;
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      animation: badge-blink 2s ease-in-out infinite;
+    }
+
+    @keyframes badge-blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    .hero-headline {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-indigo) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    .hero-subheading {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn-primary {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: #04040c;
+      background: var(--accent-cyan);
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: var(--radius-btn);
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-btn-primary:hover {
+      background: #67e8f9;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(34, 211, 238, 0.4);
+    }
+
+    .hero-btn-secondary {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: transparent;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: var(--radius-btn);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--text-bright);
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateY(-2px);
+    }
+
+    .hero-social-proof {
+      margin-top: 36px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .hero-social-proof::before,
+    .hero-social-proof::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .proof-highlight {
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    /* ── Mobile ─────────────────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      nav {
+        padding: 0 16px;
+        gap: 0;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-actions {
+        margin-left: auto;
+      }
+
+      .btn-ghost {
+        display: none;
+      }
+
+      .btn-cta {
+        font-size: 0.8125rem;
+        padding: 7px 16px;
+      }
+
+      .hero {
+        padding: 48px 24px;
+      }
+
+      .hero-orb {
+        width: 320px;
+        height: 320px;
+      }
+
+      .hero-actions {
         flex-direction: column;
         align-items: stretch;
-        padding: 8px 0;
+        max-width: 280px;
+        margin: 0 auto;
       }
-      .cta-item { margin-left: 0; }
+
+      .hero-btn-primary,
+      .hero-btn-secondary {
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Task 8: Styled Navigation Menu -->
+  <!-- ── Navigation ─────────────────────────────────────────────────── -->
+  <header>
+    <nav aria-label="Main navigation">
 
-  <nav aria-label="Main navigation">
-    <ul>
-      <!-- Logo text on the far left -->
-      <li><a href="#" class="logo">DevPortal</a></li>
+      <!-- Logo -->
+      <a href="#" class="nav-logo" aria-label="LaunchFlow home">
+        <div class="logo-mark" aria-hidden="true">LF</div>
+        <span class="logo-text">LaunchFlow</span>
+      </a>
 
-      <!-- Regular nav links -->
-      <li><a href="#" class="active">Home</a></li>
-      <li><a href="#">About</a></li>
-      <li><a href="#">Projects</a></li>
-      <li><a href="#">Blog</a></li>
+      <!-- Center links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#" class="active" aria-current="page">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Docs</a></li>
+      </ul>
 
-      <!-- CTA button pushed to the right via margin-left:auto on its parent -->
-      <li class="cta-item"><a href="#">Get Started</a></li>
-    </ul>
-  </nav>
+      <!-- Right actions -->
+      <div class="nav-actions">
+        <a href="#" class="btn-ghost">Sign In</a>
+        <a href="#" class="btn-cta">Get Started</a>
+      </div>
 
-  <div class="page-content">
-    <h1>Welcome to DevPortal</h1>
-    <p>
-      This page demonstrates a pure-CSS responsive navigation bar.
-      The logo uses a separate link element on the left. Five navigation
-      items are laid out with Flexbox. The "Get Started" call-to-action
-      button is pushed to the right using <code>margin-left:auto</code>.
-    </p>
-    <p style="margin-top:16px;">
-      Hover over the nav links to see the background + text colour transition.
-      "Home" has the <code>.active</code> class applied.
-    </p>
-  </div>
+    </nav>
+  </header>
+
+  <!-- ── Hero ───────────────────────────────────────────────────────── -->
+  <main>
+    <section class="hero" aria-labelledby="hero-headline">
+
+      <!-- Animated orb -->
+      <div class="hero-orb" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge" aria-label="New release">New — v3.0 is live</div>
+
+        <h1 class="hero-headline" id="hero-headline">
+          Ship Faster.<br>Scale Further.
+        </h1>
+
+        <p class="hero-subheading">
+          LaunchFlow gives your team the deployment infrastructure, CI pipelines,
+          and observability tools to go from idea to production in hours — not weeks.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#" class="hero-btn-primary">Start Free Trial</a>
+          <a href="#" class="hero-btn-secondary">View Demo</a>
+        </div>
+
+        <p class="hero-social-proof">
+          Trusted by <span class="proof-highlight">2,400+ teams</span> worldwide
+        </p>
+      </div>
+
+    </section>
+  </main>
+
 </body>
 </html>
